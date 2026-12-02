@@ -1,0 +1,1911 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOJO FF LIKES — Instant Profile Boost &amp; Reliable Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-soft: #F8F9FA;
+      --bg-card: #FFFFFF;
+      --text-primary: #141416;
+      --text-secondary: #5A5E6A;
+      --text-muted: #868B98;
+      --gold: #D4AF37;
+      --gold-dark: #B58E1E;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --border-subtle: #EAECEF;
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --shadow-card: 0 8px 24px rgba(20, 20, 22, 0.05);
+      --shadow-hover: 0 14px 32px rgba(212, 175, 55, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 76px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Loading Screen */
+    #loadingScreen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9999;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #loadingScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .crown-pulse {
+      animation: crownFloat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+
+    .loader-bar {
+      width: 140px;
+      height: 4px;
+      background: #F0F1F4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-bar::after {
+      content: "";
+      display: block;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      border-radius: 999px;
+      animation: barSlide 1.1s ease-in-out infinite;
+    }
+
+    @keyframes barSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* Maintenance Mode Screen */
+    #maintenanceScreen {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 20px;
+      background: var(--bg-soft);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #maintenanceScreen.active {
+      display: flex;
+    }
+
+    .maintenance-card {
+      max-width: 500px;
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Top Navbar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      color: var(--text-primary);
+    }
+
+    .brand-title span {
+      color: var(--gold-dark);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E2BE48 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(212, 175, 55, 0.36);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--gold-dark);
+      border-color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-soft:hover {
+      border-color: #D4D7DD;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Views */
+    .page-view {
+      display: none;
+      animation: fadeView 0.28s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 52px 0 46px;
+    }
+
+    .hero-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      border: 1.5px solid rgba(212, 175, 55, 0.24);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .shape-1 {
+      width: 220px;
+      height: 220px;
+      border-radius: 36px;
+      top: -60px;
+      right: -40px;
+      transform: rotate(18deg);
+    }
+
+    .shape-2 {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      bottom: -35px;
+      left: -30px;
+    }
+
+    .shape-3 {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      top: 32%;
+      left: 8%;
+      transform: rotate(-14deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 2vw, 1.12rem);
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 50px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+
+    .section-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Package Cards: Mobile 2-col, Desktop 3+2 Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .packages-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+      }
+
+      .packages-grid .pkg-card {
+        grid-column: span 2;
+      }
+
+      .packages-grid .pkg-card:nth-child(4) {
+        grid-column: 2 / span 2;
+      }
+
+      .packages-grid .pkg-card:nth-child(5) {
+        grid-column: 4 / span 2;
+      }
+    }
+
+    .pkg-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    @media (min-width: 640px) {
+      .pkg-card {
+        padding: 22px 20px;
+      }
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-gold);
+    }
+
+    .pkg-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #FFFDF6 0%, #FFFFFF 42%);
+    }
+
+    .best-seller-badge {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: linear-gradient(135deg, #E5C150, var(--gold-dark));
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .pkg-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .pkg-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .pkg-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .pkg-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .pkg-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .pkg-price span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Info Grids */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Order & Checkout Pages */
+    .checkout-shell {
+      max-width: 660px;
+      margin: 32px auto 48px;
+    }
+
+    .summary-box {
+      background: linear-gradient(135deg, #FFFDF6 0%, #FFFFFF 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .form-label .req {
+      color: var(--danger);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #DFE3EA;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-success { background: var(--success-bg); color: var(--success); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .detail-rows {
+      margin: 18px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      font-size: 0.88rem;
+    }
+
+    .detail-row span:first-child {
+      color: var(--text-secondary);
+    }
+
+    .detail-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .btn-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 540px) {
+      .btn-stack.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0 28px;
+      margin-top: 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a,
+    .footer-links span {
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links span:hover {
+      color: var(--gold-dark);
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 600;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav {
+        display: none;
+      }
+    }
+
+    .bottom-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .bottom-item.active {
+      color: var(--gold-dark);
+    }
+
+    .toast {
+      position: fixed;
+      top: 82px;
+      right: 18px;
+      max-width: 340px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--gold);
+      font-size: 0.82rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+      z-index: 900;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeView 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen">
+    <div class="crown-pulse">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z" fill="rgba(212,175,55,0.18)"/>
+        <path d="M2 21h20"/>
+      </svg>
+    </div>
+    <div class="brand-title">GOJO <span>FF LIKES</span></div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Maintenance Mode Screen -->
+  <div id="maintenanceScreen">
+    <div class="maintenance-card">
+      <div style="margin-bottom: 14px;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z" fill="rgba(212,175,55,0.18)"/>
+          <path d="M2 21h20"/>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.4rem; margin-bottom: 8px;">Under Maintenance</h2>
+      <p id="maintenanceMessageText" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 22px;">
+        We are currently upgrading our Free Fire likes delivery system. Please check back shortly.
+      </p>
+      <a id="maintSupportLink" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener" class="btn btn-gold btn-block">
+        Contact Support (@GojoStoresOfficial)
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Site Wrapper -->
+  <div id="mainSite">
+    <!-- Top Navbar -->
+    <header class="top-nav">
+      <div class="container nav-inner">
+        <div class="brand-logo" onclick="navigateTo('home')">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z" fill="rgba(212,175,55,0.2)"/>
+            <path d="M2 21h20"/>
+          </svg>
+          <span class="brand-title">GOJO <span>FF LIKES</span></span>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <span class="nav-link active" data-nav="home" onclick="navigateTo('home')">Home</span>
+          <span class="nav-link" data-nav="packages" onclick="navigateTo('packages')">Packages</span>
+          <span class="nav-link" data-nav="how-it-works" onclick="navigateTo('how-it-works')">How It Works</span>
+          <span class="nav-link" data-nav="faq" onclick="navigateTo('faq')">FAQ</span>
+          <span class="nav-link" data-nav="about" onclick="navigateTo('about')">About Us</span>
+          <span class="nav-link" data-nav="support" onclick="navigateTo('support')">Support</span>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-gold btn-sm" onclick="navigateTo('packages')">
+            Order Now
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="toastNotice" class="toast"></div>
+
+    <!-- VIEW 1: HOME -->
+    <section id="view-home" class="page-view active">
+      <div class="hero">
+        <div class="hero-shapes" aria-hidden="true">
+          <div class="shape shape-1"></div>
+          <div class="shape shape-2"></div>
+          <div class="shape shape-3"></div>
+        </div>
+        <div class="container hero-content">
+          <div class="hero-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            Direct UPI Checkout • Guest Friendly
+          </div>
+          <h1>Boost Your Free Fire Profile</h1>
+          <p>Premium experience for every Free Fire player.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-gold" onclick="navigateTo('packages')">Explore Packages</button>
+            <button type="button" class="btn btn-outline" onclick="navigateTo('how-it-works')">How It Works</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Packages Section on Home -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Likes Packages</div>
+            <h2 class="section-title">Choose Your Likes Plan</h2>
+            <p class="section-sub">All prices in INR (₹) with direct UPI checkout and instant auto-processing after payment.</p>
+          </div>
+          <div id="homePackagesGrid" class="packages-grid"></div>
+        </div>
+      </div>
+
+      <!-- How It Works Preview -->
+      <div class="section section-soft">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Simple Process</div>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">Three quick steps from package selection to likes delivery.</p>
+          </div>
+          <div class="cards-3">
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3"/>
+                  <path d="M8 10h8M8 14h5"/>
+                </svg>
+              </div>
+              <h3>1. Select Package &amp; UID</h3>
+              <p>Pick your preferred likes plan, enter your Player UID, choose your server, and add optional Telegram username.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </div>
+              <h3>2. Pay via Razorpay UPI</h3>
+              <p>Follow the payment instructions and complete direct UPI payment securely with instant verification.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <h3>3. Auto Processing &amp; Alert</h3>
+              <p>Your order moves to processing automatically and you receive a Telegram alert once marked completed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us -->
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">GOJO FF LIKES Advantage</div>
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-sub">Clean experience built for speed, clarity, and reliability.</p>
+          </div>
+          <div class="cards-3">
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <h3>No Login Needed</h3>
+              <p>Guest-only ordering without passwords or wallet lock-ins. Pay directly for the pack you select.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3>Instant &amp; Multi-Day Plans</h3>
+              <p>Choose a one-time instant boost or daily 7, 10, 15, and 30-day schedules at transparent prices.</p>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <h3>Direct Telegram Support</h3>
+              <p>Quick assistance through @GojoStoresOfficial and completion alerts directly on Telegram.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home FAQ Preview -->
+      <div class="section section-soft">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Quick Answers</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-sub">Common questions about packages, UIDs, and delivery.</p>
+          </div>
+          <div id="homeFaqList" class="faq-list"></div>
+        </div>
+      </div>
+
+      <!-- Home Contact Support Banner -->
+      <div class="section">
+        <div class="container">
+          <div class="info-card" style="text-align: center; border-color: var(--border-gold); background: linear-gradient(180deg, #FFFDF6 0%, #FFFFFF 100%);">
+            <h3 style="font-size: 1.2rem; margin-bottom: 6px;">Need Help With Your Order?</h3>
+            <p style="margin-bottom: 16px;">Reach our official Telegram support desk directly for order assistance or reporting an issue.</p>
+            <a id="homeSupportBtn" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener" class="btn btn-gold">
+              Chat on Telegram (@GojoStoresOfficial)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PACKAGES -->
+    <section id="view-packages" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">All Plans</div>
+            <h1 class="section-title">Free Fire Likes Packages</h1>
+            <p class="section-sub">Select any package below to open its dedicated order page.</p>
+          </div>
+          <div id="allPackagesGrid" class="packages-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ORDER PAGE -->
+    <section id="view-order" class="page-view">
+      <div class="container checkout-shell">
+        <button type="button" class="btn btn-soft btn-sm" style="margin-bottom: 16px;" onclick="navigateTo('packages')">
+          ← Back to Packages
+        </button>
+
+        <div id="selectedPackageSummary" class="summary-box"></div>
+
+        <form id="orderForm" class="form-card" onsubmit="handleOrderSubmit(event)" novalidate>
+          <h2 style="font-size: 1.2rem; margin-bottom: 16px;">Enter Order Details</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="playerUid">Player UID <span class="req">*</span></label>
+            <input
+              type="text"
+              id="playerUid"
+              class="form-control"
+              placeholder="e.g. 1234567890"
+              inputmode="numeric"
+              pattern="[0-9]{6,14}"
+              required
+            />
+            <div class="form-hint">Enter your numeric Free Fire Player UID accurately.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="serverSelect">Server Region <span class="req">*</span></label>
+            <select id="serverSelect" class="form-control" required>
+              <option value="">Select Server</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="telegramUsername">Telegram Username (Optional)</label>
+            <input
+              type="text"
+              id="telegramUsername"
+              class="form-control"
+              placeholder="@yourusername"
+            />
+            <div class="form-hint">Start our Telegram bot after checkout to receive your completion notification.</div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">
+            Continue to Payment Instructions
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 4: DEDICATED PAYMENT INSTRUCTION PAGE -->
+    <section id="view-payment-instructions" class="page-view">
+      <div class="container checkout-shell">
+        <div class="form-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <span class="status-pill pill-warn">Step 2 of 3 • UPI Payment</span>
+            <strong id="instrOrderId" style="font-size: 0.9rem; color: var(--gold-dark);"></strong>
+          </div>
+
+          <h2 style="font-size: 1.25rem; margin-top: 14px; margin-bottom: 8px;">Payment Instructions</h2>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            Review your order summary below and proceed to Razorpay Checkout to pay via <strong>UPI</strong>. Once verified, your order moves to <strong>Auto Processing</strong>.
+          </p>
+
+          <div id="instructionDetails" class="detail-rows"></div>
+
+          <div class="btn-stack">
+            <button type="button" class="btn btn-gold btn-block" onclick="launchRazorpayPayment()">
+              Pay with Razorpay (UPI)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PAYMENT SUCCESS PAGE -->
+    <section id="view-payment-success" class="page-view">
+      <div class="container checkout-shell">
+        <div class="form-card" style="text-align: center;">
+          <div style="width: 58px; height: 58px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2 style="font-size: 1.35rem; margin-bottom: 4px;">Payment Successful</h2>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            Order status is now <strong>Auto Processing</strong>. You will receive a Telegram notification once marked <strong>Completed</strong>.
+          </p>
+
+          <div id="successDetails" class="detail-rows" style="text-align: left;"></div>
+
+          <div class="btn-stack two-col">
+            <button type="button" class="btn btn-gold" onclick="downloadReceipt()">
+              Download Receipt
+            </button>
+            <a id="successBotLink" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener" class="btn btn-outline">
+              Telegram Notification
+            </a>
+            <button type="button" class="btn btn-soft" onclick="navigateTo('home')">
+              Back to Home
+            </button>
+            <a id="successSupportLink" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener" class="btn btn-soft">
+              Contact Support
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: FAILED / PENDING PAYMENT PAGE -->
+    <section id="view-payment-status" class="page-view">
+      <div class="container checkout-shell">
+        <div class="form-card" style="text-align: center;">
+          <div id="statusBadgeIcon" style="width: 58px; height: 58px; border-radius: 50%; background: var(--danger-bg); color: var(--danger); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h2 id="statusOutcomeTitle" style="font-size: 1.3rem; margin-bottom: 4px;">Payment Not Completed</h2>
+          <p id="statusOutcomeDesc" style="font-size: 0.88rem; color: var(--text-secondary);">
+            Your UPI payment was cancelled, pending verification, or failed.
+          </p>
+
+          <div id="failedDetails" class="detail-rows" style="text-align: left;"></div>
+
+          <div class="btn-stack two-col">
+            <button type="button" class="btn btn-gold" onclick="navigateTo('payment-instructions')">
+              Retry Payment
+            </button>
+            <button type="button" class="btn btn-outline" onclick="checkPaymentStatus()">
+              Check Payment Status
+            </button>
+            <a id="failedSupportLink" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener" class="btn btn-soft">
+              Contact Support
+            </a>
+            <button type="button" class="btn btn-soft" onclick="navigateTo('home')">
+              Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: HOW IT WORKS -->
+    <section id="view-how-it-works" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Order Guide</div>
+            <h1 class="section-title">How To Order</h1>
+            <p class="section-sub">Follow these simple steps to order Free Fire likes smoothly.</p>
+          </div>
+          <div class="cards-3">
+            <div class="info-card">
+              <h3>Step 1: Pick a Pack</h3>
+              <p>Select Instant (₹20), 7 Days (₹30), 10 Days (₹45), 15 Days Best Seller (₹60), or 30 Days (₹150).</p>
+            </div>
+            <div class="info-card">
+              <h3>Step 2: UID &amp; Server</h3>
+              <p>Enter your numeric Player UID, select your server code, and optionally add your Telegram username.</p>
+            </div>
+            <div class="info-card">
+              <h3>Step 3: Pay via UPI</h3>
+              <p>Complete UPI payment via Razorpay. Your order starts processing automatically and notifies you when completed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: FAQ -->
+    <section id="view-faq" class="page-view">
+      <div class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Help Center</div>
+            <h1 class="section-title">Frequently Asked Questions</h1>
+            <p class="section-sub">Everything you need to know about GOJO FF LIKES orders.</p>
+          </div>
+          <div id="fullFaqList" class="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 9: ABOUT & LEGAL PAGES -->
+    <section id="view-about" class="page-view">
+      <div class="section">
+        <div class="container" style="max-width: 820px;">
+          <div class="section-head">
+            <div class="section-tag">Information &amp; Policies</div>
+            <h1 id="legalPageTitle" class="section-title">About Us</h1>
+            <p class="section-sub">GOJO FF LIKES • Instant Profile Boost &amp; Reliable Delivery</p>
+          </div>
+
+          <div class="btn-stack two-col" style="margin-bottom: 20px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchLegalTab('about')">About Us</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="switchLegalTab('privacy')">Privacy Policy</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="switchLegalTab('terms')">Terms &amp; Conditions</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="switchLegalTab('refund')">Refund Policy</button>
+          </div>
+
+          <div id="legalPageContent" class="info-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 10: SUPPORT -->
+    <section id="view-support" class="page-view">
+      <div class="section">
+        <div class="container" style="max-width: 680px;">
+          <div class="section-head">
+            <div class="section-tag">Customer Support</div>
+            <h1 class="section-title">Support &amp; Report a Problem</h1>
+            <p class="section-sub">All support and order assistance is handled via Telegram.</p>
+          </div>
+
+          <div class="info-card" style="text-align: center;">
+            <div class="info-icon" style="margin: 0 auto 14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Official Telegram Support</h3>
+            <p style="margin: 8px 0 18px;">
+              Have a question, payment issue, or problem to report? Message <strong>@GojoStoresOfficial</strong> with your Order ID (e.g. <code>GOJO-FF-100001</code>) and Player UID.
+            </p>
+            <a id="supportPageBtn" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener" class="btn btn-gold">
+              Open @GojoStoresOfficial on Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <div class="brand-logo" onclick="navigateTo('home')" style="margin-bottom: 8px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z" fill="rgba(212,175,55,0.2)"/>
+                <path d="M2 21h20"/>
+              </svg>
+              <span class="brand-title">GOJO <span>FF LIKES</span></span>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-secondary);">Instant Profile Boost &amp; Reliable Delivery.</p>
+          </div>
+
+          <div class="footer-links">
+            <span onclick="openLegalPage('about')">About Us</span>
+            <span onclick="openLegalPage('privacy')">Privacy Policy</span>
+            <span onclick="openLegalPage('terms')">Terms &amp; Conditions</span>
+            <span onclick="openLegalPage('refund')">Refund Policy</span>
+            <span onclick="navigateTo('support')">Contact Support</span>
+            <a id="footerTelegramLink" href="https://t.me/GojoStoresOfficial" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 GOJO FF LIKES. All rights reserved.</span>
+          <span>Currency: INR (₹) • Support: @GojoStoresOfficial</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-item active" data-bnav="home" onclick="navigateTo('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="bottom-item" data-bnav="packages" onclick="navigateTo('packages')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <span>Packages</span>
+    </button>
+    <button type="button" class="bottom-item" data-bnav="how-it-works" onclick="navigateTo('how-it-works')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>How It Works</span>
+    </button>
+    <button type="button" class="bottom-item" data-bnav="faq" onclick="navigateTo('faq')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>FAQ</span>
+    </button>
+    <button type="button" class="bottom-item" data-bnav="support" onclick="navigateTo('support')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Support</span>
+    </button>
+  </nav>
+
+  <script>
+    const CONFIG = {
+      brandName: "GOJO FF LIKES",
+      tagline: "Instant Profile Boost & Reliable Delivery",
+      currency: "INR",
+      currencySymbol: "₹",
+      supportHandle: "GojoStoresOfficial",
+      telegramBotUsername: "gojoFFLikesBot",
+      telegramBotToken: "9235335398:AAFlulIO2Fz6TsQ0Y8ReJNdKE1B-6AGMkWc",
+      ownerTelegramId: "6859793726",
+      razorpayKeyId: "rzp_live_U6t5LbL9rxWfQL",
+      maintenanceMode: false
+    };
+
+    const PACKAGES = [
+      {
+        id: "flash-boost",
+        name: "Flash Boost",
+        likesText: "220 Likes",
+        durationText: "Instant Delivery",
+        price: 20,
+        bestSeller: false,
+        description: "Quick one-time boost of 220 likes delivered right after payment confirmation."
+      },
+      {
+        id: "weekly-surge",
+        name: "Weekly Surge",
+        likesText: "220 Likes Daily",
+        durationText: "7 Days",
+        price: 30,
+        bestSeller: false,
+        description: "Consistent 220 likes every day for a full 7-day stretch."
+      },
+      {
+        id: "pro-streak",
+        name: "Pro Streak",
+        likesText: "220 Likes Daily",
+        durationText: "10 Days",
+        price: 45,
+        bestSeller: false,
+        description: "Steady 220 daily likes across 10 days for sustained profile growth."
+      },
+      {
+        id: "elite-grind",
+        name: "Elite Grind",
+        likesText: "220 Likes Daily",
+        durationText: "15 Days",
+        price: 60,
+        bestSeller: true,
+        description: "Most popular 15-day plan delivering 220 likes daily with top value."
+      },
+      {
+        id: "grandmaster-pass",
+        name: "Grandmaster Pass",
+        likesText: "220 Likes Daily",
+        durationText: "30 Days",
+        price: 150,
+        bestSeller: false,
+        description: "Full 30-day schedule of 220 daily likes for long-term profile presence."
+      }
+    ];
+
+    const SERVERS = [
+      "IND", "PAK", "BD", "SG", "MY", "ID", "TH", "VN", "BR", "US",
+      "ME", "EU", "RU", "TW", "PH", "NP", "LK", "MX", "AR", "CO",
+      "CL", "TR", "EG", "SA", "AE"
+    ];
+
+    const DEFAULT_FAQS = [
+      {
+        q: "Do I need to create an account or use a wallet?",
+        a: "No account or wallet balance is required. You can order as a guest and pay directly for your chosen package via UPI."
+      },
+      {
+        q: "How do I get my Telegram notification?",
+        a: "Enter your Telegram username on the order form and tap the Telegram notification link on the confirmation page so the bot can message you when your order is marked Completed."
+      },
+      {
+        q: "What happens right after I pay?",
+        a: "Once payment is verified, your order automatically enters Processing. You receive a Telegram alert once the admin marks it Completed."
+      },
+      {
+        q: "Which is the Best Seller package?",
+        a: "Elite Grind (220 Likes daily for 15 days at ₹60) is our Best Seller pack."
+      }
+    ];
+
+    const LEGAL_DOCS = {
+      about: {
+        title: "About Us",
+        body: "<p><strong>GOJO FF LIKES</strong> provides fast, structured Free Fire likes packages with direct UPI checkout, clear pricing in INR (₹), and Telegram support via <strong>@GojoStoresOfficial</strong>.</p>"
+      },
+      privacy: {
+        title: "Privacy Policy",
+        body: "<p>We only collect the order information you provide—such as Player UID, Server, optional Telegram Username, and payment reference details—to fulfill your order and provide support.</p>"
+      },
+      terms: {
+        title: "Terms & Conditions",
+        body: "<p>Please double-check your Player UID and Server before paying. Orders begin processing automatically upon verified payment and are subject to server availability.</p>"
+      },
+      refund: {
+        title: "Refund Policy",
+        body: "<p>If a payment is captured but an order cannot be fulfilled or fails due to a system error, contact <strong>@GojoStoresOfficial</strong> with your Order ID and Payment Reference ID for assistance.</p>"
+      }
+    };
+
+    const STORAGE_KEYS = {
+      counter: "gojo_ff_order_counter",
+      orders: "gojo_ff_orders",
+      faqs: "gojo_ff_faqs",
+      legal: "gojo_ff_legal"
+    };
+
+    let selectedPackage = PACKAGES[3];
+    let currentOrder = null;
+
+    function getFaqs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.faqs));
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_FAQS;
+      } catch (_) {
+        return DEFAULT_FAQS;
+      }
+    }
+
+    function nextOrderId() {
+      const current = parseInt(localStorage.getItem(STORAGE_KEYS.counter) || "100000", 10);
+      const updated = current + 1;
+      localStorage.setItem(STORAGE_KEYS.counter, String(updated));
+      return `GOJO-FF-${updated}`;
+    }
+
+    function saveOrderRecord(orderObj) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "[]");
+        const idx = list.findIndex((item) => item.orderId === orderObj.orderId);
+        if (idx >= 0) {
+          list[idx] = orderObj;
+        } else {
+          list.unshift(orderObj);
+        }
+        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastNotice");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.classList.toggle("active", link.dataset.nav === viewName);
+      });
+
+      document.querySelectorAll(".bottom-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.bnav === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPackageCard(pkg) {
+      const badgeHtml = pkg.bestSeller
+        ? `<div class="best-seller-badge">Best Seller</div>`
+        : "";
+      const btnClass = pkg.bestSeller ? "btn-gold" : "btn-outline";
+
+      return `
+        <article class="pkg-card ${pkg.bestSeller ? "featured" : ""}">
+          ${badgeHtml}
+          <div>
+            <div class="pkg-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3 class="pkg-name">${pkg.name}</h3>
+            <div class="pkg-meta">${pkg.likesText} • ${pkg.durationText}</div>
+            <p class="pkg-desc">${pkg.description}</p>
+          </div>
+          <div>
+            <div class="pkg-price">${CONFIG.currencySymbol}${pkg.price} <span>/ ${pkg.durationText}</span></div>
+            <button type="button" class="btn ${btnClass} btn-sm btn-block" onclick="openOrderPage('${pkg.id}')">
+              Order Now
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPackages() {
+      const html = PACKAGES.map(renderPackageCard).join("");
+      document.getElementById("homePackagesGrid").innerHTML = html;
+      document.getElementById("allPackagesGrid").innerHTML = html;
+    }
+
+    function renderFaqs() {
+      const faqs = getFaqs();
+      const buildAccordion = (list) =>
+        list
+          .map(
+            (item, i) => `
+          <div class="faq-item" id="faq-row-${i}">
+            <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+              <span>${item.q}</span>
+              <span>+</span>
+            </button>
+            <div class="faq-a">${item.a}</div>
+          </div>
+        `
+          )
+          .join("");
+
+      document.getElementById("homeFaqList").innerHTML = buildAccordion(faqs.slice(0, 3));
+      document.getElementById("fullFaqList").innerHTML = buildAccordion(faqs);
+    }
+
+    function populateServers() {
+      const select = document.getElementById("serverSelect");
+      select.innerHTML =
+        `<option value="">Select Server</option>` +
+        SERVERS.map((s) => `<option value="${s}">${s} Server</option>`).join("");
+    }
+
+    function openOrderPage(packageId) {
+      const pkg = PACKAGES.find((p) => p.id === packageId) || PACKAGES[0];
+      selectedPackage = pkg;
+
+      document.getElementById("selectedPackageSummary").innerHTML = `
+        <div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase;">Selected Package</div>
+          <h2 style="font-size: 1.2rem;">${pkg.name} ${pkg.bestSeller ? '<span class="status-pill pill-warn" style="margin-left:6px;">Best Seller</span>' : ""}</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">${pkg.likesText} • ${pkg.durationText}</p>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 1.5rem; font-weight: 800;">${CONFIG.currencySymbol}${pkg.price}</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Direct UPI Payment</div>
+        </div>
+      `;
+
+      navigateTo("order");
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const uid = document.getElementById("playerUid").value.trim();
+      const server = document.getElementById("serverSelect").value.trim();
+      const rawTg = document.getElementById("telegramUsername").value.trim();
+      const tgUsername = rawTg ? (rawTg.startsWith("@") ? rawTg : `@${rawTg}`) : "Not provided";
+
+      if (!/^\d{6,14}$/.test(uid)) {
+        showToast("Please enter a valid numeric Player UID (6–14 digits).");
+        document.getElementById("playerUid").focus();
+        return;
+      }
+
+      if (!server) {
+        showToast("Please select a server region.");
+        document.getElementById("serverSelect").focus();
+        return;
+      }
+
+      currentOrder = {
+        orderId: nextOrderId(),
+        packageId: selectedPackage.id,
+        packageName: selectedPackage.name,
+        likesText: selectedPackage.likesText,
+        durationText: selectedPackage.durationText,
+        amount: selectedPackage.price,
+        uid,
+        server,
+        telegramUsername: tgUsername,
+        paymentId: "PENDING_UPI",
+        paymentStatus: "Pending",
+        orderStatus: "Pending Payment",
+        createdAt: new Date().toISOString()
+      };
+
+      saveOrderRecord(currentOrder);
+      renderInstructionPage();
+      navigateTo("payment-instructions");
+    }
+
+    function renderInstructionPage() {
+      if (!currentOrder) return;
+      document.getElementById("instrOrderId").textContent = currentOrder.orderId;
+      document.getElementById("instructionDetails").innerHTML = `
+        <div class="detail-row"><span>Order ID</span><span>${currentOrder.orderId}</span></div>
+        <div class="detail-row"><span>Package</span><span>${currentOrder.packageName} (${currentOrder.likesText}, ${currentOrder.durationText})</span></div>
+        <div class="detail-row"><span>Player UID</span><span>${currentOrder.uid}</span></div>
+        <div class="detail-row"><span>Server</span><span>${currentOrder.server}</span></div>
+        <div class="detail-row"><span>Telegram</span><span>${currentOrder.telegramUsername}</span></div>
+        <div class="detail-row"><span>Payment Method</span><span>UPI Only (Razorpay Redirect)</span></div>
+        <div class="detail-row"><span>Total Payable</span><span>${CONFIG.currencySymbol}${currentOrder.amount}</span></div>
+      `;
+    }
+
+    function sendTelegramAdminAlert(order) {
+      if (
+        !CONFIG.telegramBotToken ||
+        !CONFIG.ownerTelegramId ||
+        CONFIG.telegramBotToken.startsWith("YOUR_") ||
+        CONFIG.ownerTelegramId.startsWith("YOUR_")
+      ) {
+        return;
+      }
+
+      const text = [
+        "🔔 *NEW GOJO FF LIKES ORDER*",
+        `Order ID: \`${order.orderId}\``,
+        `Package: ${order.packageName} (${order.likesText} • ${order.durationText})`,
+        `Amount: ₹${order.amount}`,
+        `UID: \`${order.uid}\` | Server: *${order.server}*`,
+        `Telegram: ${order.telegramUsername}`,
+        `Payment ID: \`${order.paymentId}\``,
+        `Status: *${order.orderStatus}*`
+      ].join("\n");
+
+      fetch(`https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CONFIG.ownerTelegramId,
+          text,
+          parse_mode: "Markdown"
+        })
+      }).catch(() => {});
+    }
+
+    function finalizeOrderSuccess(paymentRefId) {
+      if (!currentOrder) return;
+      currentOrder.paymentId = paymentRefId;
+      currentOrder.paymentStatus = "Paid (UPI)";
+      currentOrder.orderStatus = "Auto Processing";
+      saveOrderRecord(currentOrder);
+      sendTelegramAdminAlert(currentOrder);
+
+      const botUrl =
+        CONFIG.telegramBotUsername && !CONFIG.telegramBotUsername.startsWith("YOUR_")
+          ? `https://t.me/${CONFIG.telegramBotUsername}?start=${encodeURIComponent(currentOrder.orderId)}`
+          : `https://t.me/${CONFIG.supportHandle}`;
+
+      document.getElementById("successBotLink").href = botUrl;
+      document.getElementById("successDetails").innerHTML = `
+        <div class="detail-row"><span>Order ID</span><span>${currentOrder.orderId}</span></div>
+        <div class="detail-row"><span>Payment ID</span><span>${currentOrder.paymentId}</span></div>
+        <div class="detail-row"><span>Package</span><span>${currentOrder.packageName} (${currentOrder.likesText}, ${currentOrder.durationText})</span></div>
+        <div class="detail-row"><span>UID &amp; Server</span><span>${currentOrder.uid} (${currentOrder.server})</span></div>
+        <div class="detail-row"><span>Amount Paid</span><span>${CONFIG.currencySymbol}${currentOrder.amount}</span></div>
+        <div class="detail-row"><span>Order Status</span><span>Auto Processing</span></div>
+      `;
+
+      navigateTo("payment-success");
+    }
+
+    function finalizeOrderFailed(statusLabel, reasonText) {
+      if (!currentOrder) return;
+      currentOrder.paymentStatus = statusLabel;
+      currentOrder.orderStatus = statusLabel === "Pending" ? "Pending" : "Failed";
+      saveOrderRecord(currentOrder);
+
+      document.getElementById("statusOutcomeTitle").textContent =
+        statusLabel === "Pending" ? "Payment Pending" : "Payment Failed";
+      document.getElementById("statusOutcomeDesc").textContent = reasonText;
+      document.getElementById("failedDetails").innerHTML = `
+        <div class="detail-row"><span>Order ID</span><span>${currentOrder.orderId}</span></div>
+        <div class="detail-row"><span>Package</span><span>${currentOrder.packageName}</span></div>
+        <div class="detail-row"><span>UID &amp; Server</span><span>${currentOrder.uid} (${currentOrder.server})</span></div>
+        <div class="detail-row"><span>Amount</span><span>${CONFIG.currencySymbol}${currentOrder.amount}</span></div>
+        <div class="detail-row"><span>Payment Status</span><span>${currentOrder.paymentStatus}</span></div>
+      `;
+
+      navigateTo("payment-status");
+    }
+
+    function launchRazorpayPayment() {
+      if (!currentOrder) {
+        showToast("Please select a package and enter your UID first.");
+        navigateTo("packages");
+        return;
+      }
+
+      if (!CONFIG.razorpayKeyId || CONFIG.razorpayKeyId.startsWith("YOUR_")) {
+        showToast("Payment gateway is being configured. Please contact @GojoStoresOfficial.");
+        return;
+      }
+
+      const options = {
+        key: CONFIG.razorpayKeyId,
+        amount: currentOrder.amount * 100,
+        currency: CONFIG.currency,
+        name: CONFIG.brandName,
+        description: `${currentOrder.packageName} - UID ${currentOrder.uid}`,
+        method: {
+          upi: true,
+          card: false,
+          netbanking: false,
+          wallet: false
+        },
+        notes: {
+          order_id: currentOrder.orderId,
+          player_uid: currentOrder.uid,
+          server: currentOrder.server,
+          telegram: currentOrder.telegramUsername
+        },
+        handler: function (response) {
+          finalizeOrderSuccess(response.razorpay_payment_id || `PAY_${Date.now()}`);
+        },
+        modal: {
+          ondismiss: function () {
+            finalizeOrderFailed("Pending", "UPI checkout window was closed before completion.");
+          }
+        }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", function (resp) {
+        finalizeOrderFailed(
+          "Failed",
+          (resp && resp.error && resp.error.description) || "UPI payment could not be completed."
+        );
+      });
+      rzp.open();
+    }
+
+    function checkPaymentStatus() {
+      if (!currentOrder) return;
+      showToast(`Order ${currentOrder.orderId} current status: ${currentOrder.paymentStatus}`);
+    }
+
+    function downloadReceipt() {
+      if (!currentOrder) return;
+      const lines = [
+        "==========================================",
+        "           GOJO FF LIKES RECEIPT          ",
+        "==========================================",
+        `Order ID       : ${currentOrder.orderId}`,
+        `Payment ID     : ${currentOrder.paymentId}`,
+        `Package        : ${currentOrder.packageName}`,
+        `Likes & Plan   : ${currentOrder.likesText} (${currentOrder.durationText})`,
+        `Player UID     : ${currentOrder.uid}`,
+        `Server         : ${currentOrder.server}`,
+        `Telegram       : ${currentOrder.telegramUsername}`,
+        `Amount Paid    : INR ${currentOrder.amount}`,
+        `Order Status   : ${currentOrder.orderStatus}`,
+        `Support        : @${CONFIG.supportHandle}`,
+        "=========================================="
+      ].join("\n");
+
+      const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentOrder.orderId}-receipt.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function switchLegalTab(tabKey) {
+      const doc = LEGAL_DOCS[tabKey] || LEGAL_DOCS.about;
+      document.getElementById("legalPageTitle").textContent = doc.title;
+      document.getElementById("legalPageContent").innerHTML = doc.body;
+    }
+
+    function openLegalPage(tabKey) {
+      switchLegalTab(tabKey);
+      navigateTo("about");
+    }
+
+    function applyMaintenanceState() {
+      const maintEl = document.getElementById("maintenanceScreen");
+      const siteEl = document.getElementById("mainSite");
+      if (CONFIG.maintenanceMode) {
+        maintEl.classList.add("active");
+        siteEl.style.display = "none";
+      } else {
+        maintEl.classList.remove("active");
+        siteEl.style.display = "block";
+      }
+    }
+
+    function applySupportLinks() {
+      const url = `https://t.me/${CONFIG.supportHandle}`;
+      ["homeSupportBtn", "successSupportLink", "failedSupportLink", "supportPageBtn", "footerTelegramLink", "maintSupportLink"].forEach(
+        (id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = url;
+        }
+      );
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateServers();
+      renderPackages();
+      renderFaqs();
+      switchLegalTab("about");
+      applySupportLinks();
+      applyMaintenanceState();
+
+      setTimeout(() => {
+        const loader = document.getElementById("loadingScreen");
+        if (loader) loader.classList.add("hidden");
+      }, 450);
+    });
+  </script>
+</body>
+</html>
